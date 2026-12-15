@@ -1,0 +1,5 @@
+{
+  "scopeName": "text.xml.greg-uxml",
+  "patterns": [{ "include": "text.xml" }],
+  "repository": { "xml": { "include": "text.xml" } }
+}

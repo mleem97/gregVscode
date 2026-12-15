@@ -2,7 +2,7 @@
   "name": "gregcore-vscode",
   "displayName": "gregCore Mod Tools",
   "description": "IntelliSense, snippets, scaffolding and GregLint integration for gregCore Data Center mods (Lua, JS/TS, Rust, C#).",
-  "version": "1.0.0",
+  "version": "1.0.20",
   "publisher": "mleem97",
   "license": "Apache-2.0",
   "repository": {
@@ -13,9 +13,24 @@
   "engines": {
     "vscode": "^1.93.0"
   },
-  "categories": ["Programming Languages", "Snippets", "Linters", "Other"],
-  "keywords": ["gregcore", "data center", "lua", "melonloader", "modding"],
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "gregcore",
+    "data center",
+    "lua",
+    "melonloader",
+    "modding"
+  ],
   "activationEvents": [
+    "onLanguage:csharp",
+    "onLanguage:greg-uxml",
+    "onLanguage:log",
+    "onLanguage:json",
     "onLanguage:lua",
     "onLanguage:javascript",
     "onLanguage:typescript",
@@ -24,7 +39,19 @@
     "onCommand:gregcore.newJsMod",
     "onCommand:gregcore.newRustMod",
     "onCommand:gregcore.setupJsIntelliSense",
-    "onCommand:gregcore.lintMod"
+    "onCommand:gregcore.lintMod",
+    "onCommand:gregcore.greglintVersion",
+    "onTaskType:greglint",
+    "onCommand:gregcore.auditMod",
+    "onCommand:gregcore.openUiBuilder",
+    "onCommand:gregcore.createVisualLayout",
+    "onCommand:gregcore.createUiToolkitLayout",
+    "onCommand:gregcore.createGregFullscreenLayout",
+    "onCommand:gregcore.buildUiGameBundle",
+    "onCommand:gregcore.exportUiThemeBuildRequest",
+    "onCommand:gregcore.createUssStyleSheet",
+    "onCommand:gregcore.createUguiExample",
+    "onCommand:gregcore.createImguiExample"
   ],
   "main": "./out/src/extension.js",
   "contributes": {
@@ -46,8 +73,52 @@
         "title": "GregCore: Setup JS IntelliSense (greg.d.ts + jsconfig)"
       },
       {
+        "command": "gregcore.greglintVersion",
+        "title": "GregCore: Show GregLint Version"
+      },
+      {
         "command": "gregcore.lintMod",
         "title": "GregCore: Lint Mod with GregLint"
+      },
+      {
+        "command": "gregcore.auditMod",
+        "title": "GregCore: Audit Mod / Project (configs, JSON, changelog)"
+      },
+      {
+        "command": "gregcore.openUiBuilder",
+        "title": "GregUI: Open Block Layout Editor"
+      },
+      {
+        "command": "gregcore.createVisualLayout",
+        "title": "GregUI: Create uGUI / IMGUI Block Layout"
+      },
+      {
+        "command": "gregcore.createUiToolkitLayout",
+        "title": "GregUI: Create UI Toolkit Layout"
+      },
+      {
+        "command": "gregcore.createGregFullscreenLayout",
+        "title": "GregUI: Create GregCore Runtime Layout"
+      },
+      {
+        "command": "gregcore.buildUiGameBundle",
+        "title": "GregUI: Build Game Bundle…"
+      },
+      {
+        "command": "gregcore.exportUiThemeBuildRequest",
+        "title": "GregUI: Export Theme Build Request…"
+      },
+      {
+        "command": "gregcore.createUssStyleSheet",
+        "title": "GregUI: Create USS Style Sheet"
+      },
+      {
+        "command": "gregcore.createUguiExample",
+        "title": "GregUI: Create uGUI Canvas Script"
+      },
+      {
+        "command": "gregcore.createImguiExample",
+        "title": "GregUI: Create IMGUI Window Script"
       }
     ],
     "configuration": {
@@ -55,8 +126,9 @@
       "properties": {
         "gregcore.greglintPath": {
           "type": "string",
-          "default": "greglint",
-          "description": "Path to the greglint binary (from github.com/mleem97/gregLint)."
+          "default": "",
+          "scope": "machine",
+          "description": "Optional executable override. Leave empty to run the bundled GregLint with .NET 8."
         },
         "gregcore.defaultAuthor": {
           "type": "string",
@@ -67,6 +139,12 @@
           "type": "boolean",
           "default": true,
           "description": "Enable greg.* completion and hover for Lua files."
+        },
+        "gregcore.sourceDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Show Data Center mod compatibility hints in open C#, GregUI UXML, Latest.log, Player.log and doctor.json files (Problems panel). Disable for unrelated projects."
         }
       }
     },
@@ -105,7 +183,9 @@
     "taskDefinitions": [
       {
         "type": "greglint",
-        "required": ["path"],
+        "required": [
+          "path"
+        ],
         "properties": {
           "path": {
             "type": "string",
@@ -113,9 +193,21 @@
           },
           "severityFloor": {
             "type": "string",
-            "enum": ["info", "warning", "error"],
+            "enum": [
+              "info",
+              "warning",
+              "error"
+            ],
             "description": "Fail the task from this severity up.",
             "default": "error"
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^GL[0-9]{3}$"
+            },
+            "description": "Optional list of GregLint rule IDs."
           },
           "fix": {
             "type": "boolean",
@@ -127,29 +219,74 @@
     ],
     "problemMatchers": [
       {
-        "name": "$greglint",
+        "name": "greglint",
         "owner": "greglint",
         "fileLocation": "relative",
         "pattern": {
-          "regexp": "^(error|warning|info)\\s+(GL\\d+)\\s+(\\S+)\\s+([^:]*):\\s+(.*)$",
+          "kind": "file",
+          "regexp": "^(error|warning|info)\\s+(GL\\d+)\\s+(.+?\\.(?:[dD][lL][lL]|[jJ][sS][oO][nN])|\\S+)\\s+(.+?):\\s+(.*)$",
           "severity": 1,
           "code": 2,
           "file": 3,
           "message": 5
         }
       }
+    ],
+    "languages": [
+      {
+        "id": "greg-uxml",
+        "aliases": [
+          "GregUI UXML",
+          "uxml"
+        ],
+        "extensions": [
+          ".uxml"
+        ],
+        "configuration": "./language/uxml-language-configuration.json"
+      },
+      {
+        "id": "greg-uss",
+        "aliases": [
+          "GregUI USS",
+          "uss"
+        ],
+        "extensions": [
+          ".uss"
+        ]
+      }
+    ],
+    "grammars": [
+      {
+        "language": "greg-uxml",
+        "scopeName": "text.xml.greg-uxml",
+        "path": "./language/uxml.tmLanguage.json"
+      },
+      {
+        "language": "greg-uss",
+        "scopeName": "source.css.greg-uss",
+        "path": "./language/uss.tmLanguage.json"
+      }
     ]
   },
   "scripts": {
     "compile": "tsc -p tsconfig.json",
-    "test": "npm run compile && node --test \"out/test/**/*.test.js\"",
-    "package": "npm run compile && vsce package --no-dependencies",
-    "lint": "tsc -p tsconfig.json --noEmit"
+    "test": "npm run compile && node --test \"out/test/**/*.test.js\" \"test/*.test.cjs\"",
+    "package": "npm run compile && node scripts/bundle-greglint.cjs && vsce package --no-dependencies && node scripts/verify-vsix.cjs",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "coverage": "npm run compile && c8 --all --include \"out/src/**/*.js\" --include \"media/**/*.js\" --reporter=text --reporter=json-summary --reporter=html node --test \"out/test/**/*.test.js\" \"test/*.test.cjs\"",
+    "coverage:strict": "npm run coverage && c8 check-coverage --100 --all --include \"out/src/**/*.js\" --include \"media/**/*.js\""
   },
   "devDependencies": {
     "@types/node": "22.7.4",
     "@types/vscode": "1.93.0",
-    "@vscode/vsce": "2.26.0",
-    "typescript": "5.6.3"
+    "@vscode/vsce": "4.1.1",
+    "c8": "12.0.0",
+    "jsdom": "31.3.0",
+    "typescript": "5.6.3",
+    "yauzl": "3.4.0"
+  },
+  "overrides": {
+    "minimatch": "11.0.13",
+    "glob": "15.0.5"
   }
 }

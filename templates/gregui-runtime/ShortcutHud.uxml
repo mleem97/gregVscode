@@ -1,0 +1,4 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="/Packages/com.gregframework.ui/Runtime/Screens/Workspace.uss" />
+    <ui:VisualElement name="greg-hud" class="greg-hud-shortcuts" picking-mode="Ignore" />
+</ui:UXML>

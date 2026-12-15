@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { parseLine, buildArgs, summarize } from "../src/greglint.js";
+import { lintProcess, parseLine, buildArgs, summarize } from "../src/greglint.js";
 
 describe("parseLine", () => {
   it("parses error/warning/info lines", () => {
@@ -50,4 +50,18 @@ describe("summarize", () => {
     );
     assert.deepEqual(summarize([]), { errors: 0, warnings: 0, infos: 0 });
   });
+});
+
+it("passes literal arguments to the bundled DLL or a configured executable", () => {
+  const args = ["folder with spaces/$money"];
+  assert.deepEqual(lintProcess(".", "", args), {
+    executable: "dotnet", argv: [require("node:path").join("tools", "greglint", "greglint.dll"), ...args],
+  });
+  assert.deepEqual(lintProcess(".", "my cli", ["--version"]), {
+    executable: "my cli", argv: ["--version"],
+  });
+  const result = parseLine("error GL001 Mod Name/Foo.DLL Foo::Run: test message");
+  assert.equal(result?.subject, "Foo::Run");
+  assert.equal(result?.file, "Mod Name/Foo.DLL");
+  assert.equal(parseLine("greglint 1.0.0"), null);
 });

@@ -7,5 +7,16 @@ test/**
 tsconfig.json
 .gitignore
 docs/**
-media/**
+!docs/ui-authoring.md
 .git/**
+out/test/**
+AGENTS.md
+SOUL.md
+USER.md
+TOOLS.md
+.codacy/**
+graphify-out/**
+
+coverage/**
+scripts/**
+.github/**

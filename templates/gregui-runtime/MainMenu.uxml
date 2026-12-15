@@ -1,0 +1,30 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="/Packages/com.gregframework.ui/Runtime/Screens/MainMenu.uss"/>
+    <ui:VisualElement name="main-menu" class="greg-start-screen greg-title-screen">
+        <ui:VisualElement class="greg-start-header">
+            <ui:Button name="language" text="Language" icon-image="/Packages/com.gregframework.ui/Runtime/Art/language-icon.png" tooltip="Change Language" class="greg-start-language"/>
+        </ui:VisualElement>
+        <ui:ScrollView name="screen-scroll" mode="Vertical" class="greg-start-scroll">
+            <ui:VisualElement name="start-actions" class="greg-start-actions greg-start-home">
+                <ui:Image source="/Packages/com.gregframework.ui/Runtime/Art/start-logo.png" scale-mode="ScaleToFit" class="greg-start-logo" picking-mode="Ignore"/>
+                <ui:VisualElement class="greg-start-console">
+                    <ui:Label text="Session" class="greg-menu-section"/>
+                    <ui:Button name="continue" text="Continue" class="greg-start-action greg-start-primary greg-start-play"/>
+                    <ui:VisualElement class="greg-start-save-group">
+                        <ui:Button name="new-game" text="New game" class="greg-start-action greg-start-choice"/>
+                        <ui:Button name="load-game" text="Load game" class="greg-start-action greg-start-choice"/>
+                    </ui:VisualElement>
+                    <ui:Button name="multiplayer" text="Multiplayer" class="greg-start-action"/>
+                    <ui:VisualElement class="greg-start-utility">
+                        <ui:Button name="settings" text="Settings" class="greg-start-action greg-start-utility-action"/>
+                        <ui:Button name="mods" text="Mods" class="greg-start-action greg-start-utility-action"/>
+                        <ui:Button name="quit" text="Quit to desktop" class="greg-start-action greg-start-utility-action greg-start-exit"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="page-content" class="greg-start-page"/>
+        </ui:ScrollView>
+        <ui:VisualElement name="menu-music" class="greg-start-music"/>
+        <ui:Label name="game-status" class="greg-start-status"/>
+    </ui:VisualElement>
+</ui:UXML>

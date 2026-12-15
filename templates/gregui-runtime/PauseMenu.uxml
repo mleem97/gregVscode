@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="/Packages/com.gregframework.ui/Runtime/Screens/MainMenu.uss" />
+    <ui:VisualElement name="pause-menu" class="greg-start-screen greg-pause-screen">
+<ui:ScrollView name="screen-scroll" mode="Vertical" class="greg-start-scroll">
+            <ui:VisualElement name="pause-actions" class="greg-start-actions greg-pause-rail">
+                <ui:Label text="Data Center" class="greg-menu-section" />
+                <ui:Label text="Paused" class="greg-start-heading" />
+                <ui:VisualElement class="greg-start-console">
+                    <ui:Button name="resume" text="Resume game" class="greg-start-action greg-start-primary greg-start-play" />
+                    <ui:VisualElement class="greg-start-save-group">
+                        <ui:Button name="save-game" text="Save game…" class="greg-start-action greg-start-choice" />
+                        <ui:Button name="load-game" text="Load game…" class="greg-start-action greg-start-choice" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="greg-start-utility">
+                        <ui:Button name="settings" text="Settings" class="greg-start-action greg-start-utility-action" />
+                        <ui:Button name="tutorials" text="Tutorials" class="greg-start-action greg-start-utility-action" />
+                        <ui:Button name="system" text="System and exit" class="greg-start-action greg-start-utility-action" />
+                    </ui:VisualElement>
+                    <ui:Button name="stock-pause" text="Open game pause menu" class="greg-start-action greg-start-utility-action greg-start-quiet" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="pause-system-content" class="greg-start-page" />
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>
