@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="/Packages/com.gregframework.ui/Runtime/Screens/Workspace.uss" />
+    <ui:VisualElement name="hub-brand" class="greg-hub-brand" picking-mode="Ignore">
+        <ui:Image class="greg-hub-mark" source="/Packages/com.gregframework.ui/Runtime/Art/greg-mark.png" scale-mode="ScaleToFit" picking-mode="Ignore" />
+    </ui:VisualElement>
+    <ui:VisualElement name="hub-body" class="greg-hub-body">
+        <ui:VisualElement name="SettingsSidebar" class="greg-hub-sidebar">
+            <ui:ScrollView name="SettingsSidebarScroll" mode="Vertical" class="greg-hub-scroll" />
+        </ui:VisualElement>
+        <ui:VisualElement class="greg-hub-workspace">
+            <ui:VisualElement name="SettingsPageHeader" class="greg-hub-page-header">
+                <ui:Label name="SettingsPageTitle" class="greg-hub-page-title" text="Mods" />
+            </ui:VisualElement>
+            <ui:ScrollView name="SettingsContentScroll" mode="Vertical" class="greg-hub-scroll" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

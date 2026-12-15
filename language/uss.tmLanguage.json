@@ -1,0 +1,5 @@
+{
+  "scopeName": "source.css.greg-uss",
+  "patterns": [{ "include": "source.css" }],
+  "repository": { "css": { "include": "source.css" } }
+}

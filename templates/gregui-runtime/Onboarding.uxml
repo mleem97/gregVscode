@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="/Packages/com.gregframework.ui/Runtime/Screens/MainMenu.uss" />
+    <ui:VisualElement name="onboarding" class="greg-start-screen">
+        <ui:VisualElement class="greg-start-header">
+            <ui:Label text="Tutorial" class="greg-start-title" />
+        </ui:VisualElement>
+        <ui:ScrollView name="screen-scroll" mode="Vertical" class="greg-start-scroll">
+            <ui:VisualElement class="greg-onboarding-content">
+                <ui:Image name="onboarding-video" class="greg-onboarding-video" picking-mode="Ignore" />
+                <ui:Label name="onboarding-body" class="greg-onboarding-text" />
+                <ui:Label name="onboarding-notice" class="greg-onboarding-text greg-onboarding-notice" />
+                <ui:VisualElement class="greg-onboarding-actions">
+                    <ui:Button name="onboarding-ok" class="greg-start-action greg-start-primary" />
+                    <ui:Button name="onboarding-skip" class="greg-start-action" />
+                    <ui:Button name="onboarding-stock" text="Open game tutorial" class="greg-start-action" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>

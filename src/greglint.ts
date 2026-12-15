@@ -1,3 +1,4 @@
+import { join } from "node:path";
 // Pure helpers around the greglint CLI (no vscode dependency).
 // Output line shape (greglint text format):
 //   "<severity> <RULE> <file> <subject>: <message>"
@@ -24,7 +25,7 @@ export interface GreglintOptions {
 }
 
 const LINE_RE =
-  /^(error|warning|info)\s+(GL\d+)\s+(\S+)\s+([^:]*):\s+(.*)$/;
+  /^(error|warning|info)\s+(GL\d+)\s+(.+?\.(?:dll|json)|\S+)\s+(.+?):\s+(.*)$/i;
 
 /** Parses one greglint text line; null when it is not a finding. */
 export function parseLine(line: string): GreglintFinding | null {
@@ -60,4 +61,11 @@ export function summarize(findings: GreglintFinding[]): {
     warnings: findings.filter((f) => f.severity === "warning").length,
     infos: findings.filter((f) => f.severity === "info").length,
   };
+}
+
+/** The extension ships the portable CLI. Only an explicit user setting overrides it. */
+export function lintProcess(root: string, binary: string, args: string[]) {
+  return binary
+    ? { executable: binary, argv: args }
+    : { executable: "dotnet", argv: [join(root, "tools", "greglint", "greglint.dll"), ...args] };
 }
