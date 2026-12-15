@@ -3,11 +3,11 @@
 // so it stays unit-testable without the vscode host.
 
 import * as path from "node:path";
-import * as fs from "node:fs";
 import * as vscode from "vscode";
 import { completeFor, dottedPrefix, lookup } from "./lua";
 import { scaffold, isValidModId } from "./scaffold";
 import { buildArgs } from "./greglint";
+import { setupJsFiles } from "./jsSetup";
 
 function templatesDir(ctx: vscode.ExtensionContext): string {
   return path.join(ctx.extensionPath, "templates");
@@ -176,32 +176,8 @@ async function setupJs(ctx: vscode.ExtensionContext): Promise<void> {
   const dir = await pickTargetDir("UserData/gregCore/Mods/JS");
   if (!dir) return;
   try {
-    fs.copyFileSync(
-      path.join(templatesDir(ctx), "js-mod", "greg.d.ts"),
-      path.join(dir, "greg.d.ts")
-    );
-    const jsconfig = path.join(dir, "jsconfig.json");
-    if (!fs.existsSync(jsconfig)) {
-      fs.writeFileSync(
-        jsconfig,
-        JSON.stringify(
-          {
-            compilerOptions: {
-              target: "es2020",
-              allowJs: true,
-              checkJs: false,
-            },
-            include: ["*.js", "greg.d.ts"],
-          },
-          null,
-          2
-        ) + "\n",
-        "utf8"
-      );
-    }
-    vscode.window.showInformationMessage(
-      "JS IntelliSense ready (greg.d.ts + jsconfig.json)."
-    );
+    const message = setupJsFiles(dir, path.join(templatesDir(ctx), "js-mod", "greg.d.ts"));
+    vscode.window.showInformationMessage(message);
   } catch (ex) {
     vscode.window.showErrorMessage(
       `Setup failed: ${ex instanceof Error ? ex.message : String(ex)}`
