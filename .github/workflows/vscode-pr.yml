@@ -1,0 +1,33 @@
+name: VS Code extension PR
+on:
+  pull_request:
+    branches: [dev, contribute-here]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gregvscode-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts
+      - name: Run tests
+        run: npm test
+      - name: Build VSIX without publishing
+        run: |
+          npm run package -- --out "$RUNNER_TEMP/gregcore-vscode.vsix"
+          unzip -tq "$RUNNER_TEMP/gregcore-vscode.vsix"
+          sha256sum "$RUNNER_TEMP/gregcore-vscode.vsix"
